@@ -9,7 +9,10 @@ import ProductCarousel from './ProductCarousel.astro';
 import ScreenshotDialog from './ScreenshotDialog.astro';
 import PhoneScreenshot from './PhoneScreenshot.astro';
 import WorkTabs from './WorkTabs.astro';
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+import { playerCopy } from '../i18n/x-mini-player';
+import playerEnglish from '../assets/x-mini-player/en.png';
+import playerChinese from '../assets/x-mini-player/zh.png';
 import { galleryCopy, homeCopy } from '../i18n/home';
 import youcanupIcon from '../assets/youcanup/icon.png';
 import youcanupMenu from '../assets/youcanup/menu.png';
@@ -34,7 +37,13 @@ import gitIcon from '../assets/codex-plugins/git-icon.svg?url';
 
 const lang = getLangFromUrl(Astro.url);
 const copy = homeCopy[lang];
+const player = playerCopy[lang];
 const plugins = [
+  {
+    id: 'x-mini-player', name: 'X Mini Player', description: player.intro, alt: player.alt,
+    image: lang.startsWith('zh') ? playerChinese : playerEnglish, icon: '/x-mini-player/icon.svg',
+    href: getLocalizedPath('/x-mini-player/', lang), platform: 'Microsoft Edge', status: player.status,
+  },
   { id: 'mogoo-codex-prompts', name: copy.plugins.promptsName, description: copy.plugins.prompts, alt: copy.plugins.promptsAlt, image: promptsPanel, icon: promptsIcon, href: 'https://mogoostudio.github.io/mogoo-codex-prompts/' },
   { id: 'mogoo-codex-next', name: 'Mogoo Codex Next', description: copy.plugins.next, alt: copy.plugins.nextAlt, image: nextPanel, icon: nextIcon, href: 'https://github.com/MogooStudio/mogoo-codex-next' },
   { id: 'mogoo-codex-git', name: 'Mogoo Codex Git', description: copy.plugins.git, alt: copy.plugins.gitAlt, image: gitPanel, icon: gitIcon, href: 'https://mogoostudio.github.io/mogoo-codex-git/' },
@@ -128,7 +137,10 @@ const pinyiyeScreenshots = [
                     <h3 id={`${plugin.id}-title`}>{plugin.name}</h3>
                   </div>
                   <p>{plugin.description}</p>
-                  <div class="gallery-meta"><span>{copy.plugins.type} · Codex</span><span class="gallery-status">{copy.available}</span></div>
+                  <div class="gallery-meta">
+                    <span>{copy.plugins.type} · {plugin.platform ?? 'Codex'}</span>
+                    <span class:list={['gallery-status', { pending: plugin.status }]}>{plugin.status ?? copy.available}</span>
+                  </div>
                   <a class="gallery-action" href={plugin.href}>{copy.plugins.open}</a>
                 </div>
               </article>

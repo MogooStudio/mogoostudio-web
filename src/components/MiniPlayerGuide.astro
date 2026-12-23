@@ -1,0 +1,102 @@
+---
+import { getLocalizedPath } from '../i18n/utils';
+import type { Locale } from '../i18n/locales';
+import { playerCopy } from '../i18n/x-mini-player';
+import { guideCopy } from '../i18n/x-mini-guide';
+import '../styles/x-mini-guide.css';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = playerCopy[lang];
+const guide = guideCopy[lang];
+const sections = [['scenes', guide.scenes], ['install', guide.install], ['faq', guide.help]];
+---
+<div class="player-guide">
+  <nav class="chapters" aria-label={guide.contents}>
+    {sections.map(([id, label], index) => (
+      <a href={`#${id}`}><span>0{index + 1}</span>{label}</a>
+    ))}
+    <a href="#main" aria-label={guide.top} title={guide.top}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>
+    </a>
+  </nav>
+
+  <section class="walkthrough" id="scenes" aria-labelledby="scene-title">
+    <h2 id="scene-title">{guide.title}</h2>
+    <div class="scene-layout" data-scene="0">
+      <div class="scene-list" role="group" aria-label={guide.scenes}>
+        {guide.examples.map(([title, description], index) => (
+          <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {index === 0 && <use href="#pip"/>}
+              {index === 1 && <><rect x="2" y="4" width="11" height="16" rx="2"/><path d="M17 8h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3"/></>}
+              {index === 2 && <><rect x="1" y="5" width="12" height="10" rx="1.5"/><path d="M17 5h4q2 0 2 2v6q0 2-2 2h-4M7 15v4m-3 0h6m9-4v4m-2 0h4"/></>}
+            </svg>
+            <span><strong>{title}</strong><span>{description}</span></span>
+          </button>
+        ))}
+        <p>{guide.demoNote}</p>
+      </div>
+      <div class="scene-art" aria-hidden="true">
+        <div class="monitor origin">
+          <div class="screen">
+            <div class="browser-bar"><i></i><span>x.com</span></div>
+            <div class="post">
+              <div class="author"><img src="/x-mini-player/alps.webp" width="32" height="32" alt="" />Field Notes</div>
+              <div class="post-media"><svg viewBox="0 0 24 24"><use href="#pip"/></svg></div>
+              <div class="post-actions">
+                <svg viewBox="0 0 24 24"><path d="M8 18a8 8 0 1 1 5 1l-6 3Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="m2 9 4-4 4 4M6 5v11q0 2 2 2h4m10-3-4 4-4-4m4 4V8q0-2-2-2h-4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3q0 5-10 13Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor destination"><div class="screen"></div></div>
+        <div class="travel"><div class="floating">
+          <svg viewBox="0 0 24 24"><use href="#cross"/></svg>
+          <i></i>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install" aria-labelledby="install-title">
+    <div class="availability">
+      <h2 id="install-title">{copy.guide}</h2>
+      <p>Microsoft Edge <span>·</span> {copy.status}</p>
+      <a href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>{copy.back}</a>
+    </div>
+    <ol>
+      {copy.steps.map((step, index) => (
+        <li>
+          <h3>{guide.stepNames[index]}</h3>
+          <p>{step}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">{guide.help}</h2>
+      <div class="support-links">
+        <a href="mailto:support@mogoostudio.com?subject=X%20Mini%20Player">{guide.issues}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href={getLocalizedPath('/x-mini-player/privacy/', lang)}>{copy.privacy}</a>
+      </div>
+    </div>
+    <div>
+      {guide.questions.map(([question, answer]) => (
+        <details>
+          <summary>{question}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../scripts/x-mini-guide';
+</script>

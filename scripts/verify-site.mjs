@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
@@ -27,11 +27,14 @@ const { ui } = loadTranslations('src/i18n/ui.ts');
 const { homeCopy, galleryCopy } = loadTranslations('src/i18n/home.ts');
 const { studioCopy } = loadTranslations('src/i18n/studio.ts');
 const { goldenHourCopy } = loadTranslations('src/i18n/golden-hour.ts');
+const { playerCopy } = loadTranslations('src/i18n/x-mini-player.ts');
+const { guideCopy } = loadTranslations('src/i18n/x-mini-guide.ts');
+const { playerPrivacy } = loadTranslations('src/i18n/x-mini-privacy.ts');
 const locales = Object.keys(languages);
 const prefix = locale => locale === 'en' ? '' : `/${locale}`;
 const flatten = (value, path = '') => Object.fromEntries(Object.entries(value).flatMap(([key, child]) =>
   typeof child === 'string' ? [[`${path}${key}`, child]] : Object.entries(flatten(child, `${path}${key}.`))));
-for (const [name, dictionary] of Object.entries({ ui, homeCopy, galleryCopy, studioCopy, goldenHourCopy })) {
+for (const [name, dictionary] of Object.entries({ ui, homeCopy, galleryCopy, studioCopy, goldenHourCopy, playerCopy, guideCopy, playerPrivacy })) {
   const source = flatten(dictionary.en);
   for (const locale of locales) {
     const translated = flatten(dictionary[locale]);
@@ -45,6 +48,10 @@ for (const [name, dictionary] of Object.entries({ ui, homeCopy, galleryCopy, stu
 }
 
 const base = process.argv[2] || 'http://127.0.0.1:4321';
+// Astro publishes all public files, including ones that Git ignores.
+for (const file of readdirSync('public/x-mini-player', { recursive: true })) {
+  assert.doesNotMatch(file, /\.(zip|crx|js|map)$/i, `unexpected extension artifact: ${file}`);
+}
 const baseOrigin = new URL(base).origin;
 // Pin the revision before adding languages; list intentional legal revisions below.
 const legalBaseline = '9bfe25e5aac74e94e53b6c8abac70e7e6d5d8cd7';
@@ -63,7 +70,7 @@ const removedLegalKeys = new Set(['privacy.s2.app2']);
 const decodeHtml = html => html.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27);/g, entity => ({
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&#x27;': "'",
 })[entity]);
-const pages = ['', '/about', '/support', '/privacy', '/terms', '/golden-hour'];
+const pages = ['', '/about', '/support', '/privacy', '/terms', '/golden-hour', '/x-mini-player', '/x-mini-player/privacy'];
 const documents = new Map();
 const normalize = path => path.replace(/\/$/, '') || '/';
 for (const locale of locales) {
@@ -109,6 +116,42 @@ for (const locale of locales) {
     if (page === '/privacy') {
       assert.ok(html.includes(ui[locale]['privacy.website.p2']), `${path}: rendered Google analytics disclosure`);
       assert.ok(html.includes(ui[locale]['privacy.website.google']), `${path}: Google privacy policy link`);
+    }
+    if (page === '') {
+      assert.ok(html.includes(`href="${prefix(locale)}/x-mini-player/"`), `${path}: player link`);
+    }
+    if (page.startsWith('/x-mini-player')) {
+      assert.doesNotMatch(html, /github\.com\/MogooStudio\/x-mini-player|open[ -]source|开源|開放原始碼|オープンソース|오픈 소스|código abierto|\.zip\b/i, path);
+      assert.ok(html.includes('href="mailto:support@mogoostudio.com'), path);
+    }
+    if (page === '/x-mini-player/privacy') {
+      assert.ok(html.includes('datetime="2026-12-23"'), path);
+      for (const text of Object.values(playerPrivacy[locale])) assert.ok(decodeHtml(html).includes(text), path);
+    }
+    if (page === '/x-mini-player') {
+      const guide = guideCopy[locale];
+      assert.ok(html.includes('mailto:support@mogoostudio.com?subject=X%20Mini%20Player'), path);
+      for (const step of playerCopy[locale].steps) assert.ok(decodeHtml(html).includes(step), path);
+      assert.equal(guide.examples.length, 3);
+      assert.equal(guide.questions.length, 5);
+      assert.equal(guide.stepNames.length, playerCopy[locale].steps.length);
+      for (const id of ['scenes', 'install', 'faq']) {
+        assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`), `${path}: chapter ${id}`);
+      }
+      for (const [title, description] of [...guide.examples, ...guide.questions]) {
+        assert.ok(decodeHtml(html).includes(title) && decodeHtml(html).includes(description), `${path}: ${title}`);
+      }
+      assert.equal((html.match(/<details\b/g) || []).length, guide.questions.length);
+      assert.ok(html.includes(`href="${prefix(locale)}/x-mini-player/privacy/"`), path);
+      assert.ok(decodeHtml(html).includes(playerCopy[locale].intro), `${path}: localized player`);
+      for (const clip of ['coast', 'alps']) {
+        const source = `/x-mini-player/${clip}.mp4`;
+        assert.ok(html.includes(`src="${source}"`), `${path}: demo clip ${clip}`);
+        if (locale === 'en') {
+          const video = await fetch(base + source, { method: 'HEAD' });
+          assert.ok(video.ok && video.headers.get('content-type')?.startsWith('video/mp4'), source);
+        }
+      }
     }
     documents.set(normalize(path), html);
   }

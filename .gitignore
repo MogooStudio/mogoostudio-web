@@ -6,3 +6,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Keep extension archives out of the public site.
+/public/x-mini-player/*.zip

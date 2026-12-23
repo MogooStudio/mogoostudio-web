@@ -1,0 +1,121 @@
+.player-page {
+  --mint: #58e2c4;
+  --display: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+.xmp {
+  min-height: calc(100svh - var(--gallery-header-height) - 94px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 68px);
+  align-items: center;
+  padding-block: clamp(38px, 5.7vh, 88px);
+  color: #fafaf6;
+}
+.xmp .symbols { position: absolute; }
+.xmp button { color: inherit; border: none; background: none; cursor: pointer; }
+.xmp svg:not(.symbols) {
+  width: 1.32em; height: 1.32em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
+  pointer-events: none;
+}
+.xmp :focus-visible { outline-color: var(--mint); }
+.xmp .details { container-type: inline-size; min-width: 0; padding-bottom: 13%; }
+.xmp h1 { display: flex; align-items: center; gap: .33em; font: 700 13cqw/1.1 var(--display); letter-spacing: -.033em; }
+.xmp h1 img { width: 1.39em; height: 1.39em; }
+.xmp .intro {
+  margin-block: 1.05em 1.22em; font-size: clamp(17px, 4.64cqw, 26px);
+  line-height: 1.51; color: #c9caca; text-wrap: balance;
+}
+.xmp:lang(zh) .intro { line-height: 1.68; }
+.xmp .gallery-meta { font-size: clamp(13px, 3.5cqw, 19px); gap: 1.2em; color: #d1d3d2; letter-spacing: 0; }
+.xmp .gallery-status { gap: .55em; padding-left: 1.2em; border-color: #727573; }
+.xmp .gallery-status.pending::before { width: .71em; height: .71em; border: 1.6px solid #ffb443; }
+.xmp .actions { display: flex; gap: 3%; margin-top: 6.4cqw; }
+.xmp .actions > * {
+  justify-content: center; display: inline-flex; align-items: center; gap: .6em;
+  min-height: max(47px, 11.7cqw); padding-inline: .58em;
+  font-size: clamp(14px, 3.85cqw, 21px); letter-spacing: -.018em; border-radius: 9px;
+  transition: background-color .16s, border-color .16s;
+}
+.xmp .actions a { min-width: 32%; max-width: 43%; text-align: center; border: 1px solid #929492; font-weight: 500; }
+.xmp .primary { flex: 1; background: var(--mint); color: #072622; font-weight: 700; }
+.xmp .primary:hover { background: #85f6db; }
+.xmp .actions a:hover { background: #232825; border-color: #dadfda; }
+.xmp .links { display: flex; gap: 2em; margin-top: 4.4cqw; }
+.xmp .links a { display: flex; align-items: center; gap: .27em; font-size: clamp(14px, 3.48cqw, 19px); text-decoration: underline; text-underline-offset: .22em; padding-block: 6px; }
+.xmp .links svg { font-size: .75em; }
+.xmp .links a:hover, .xmp .switch:hover { color: var(--mint); }
+.xmp .message:not(:empty) { margin-top: 12px; line-height: 1.55; color: var(--gallery-gold); }
+
+/* Both aspect ratios share a single stage, including when the portrait clip takes focus. */
+.xmp .demo { position: relative; container-type: inline-size; min-width: 0; }
+.xmp .stage { position: relative; aspect-ratio: 1 / .746; isolation: isolate; }
+.xmp .clip {
+  position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 16 / 9;
+  overflow: hidden; border-radius: clamp(12px, 2.65cqw, 24px); background: #121816;
+  box-shadow: 0 14px 42px #0004;
+}
+.xmp .clip.alps { aspect-ratio: 9 / 16; width: 42%; }
+.xmp video { display: block; width: 100%; height: 100%; cursor: pointer; }
+.xmp .clip.mini {
+  inset: auto 0 0 auto; width: 24%; z-index: 2; border: clamp(2px, .36cqw, 3px) solid var(--mint);
+  border-radius: clamp(10px, 2.25cqw, 20px); box-shadow: 0 14px 35px #0009, 0 0 0 1px #0005;
+}
+.xmp .mini.coast { width: 62%; bottom: 22%; }
+.xmp .mini::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0006, transparent 29%); pointer-events: none; }
+.xmp .stage button, .xmp .switch {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: clamp(14px, 2.6cqw, 22px); color: white;
+}
+.xmp .stage button { width: clamp(32px, 5.8cqw, 48px); aspect-ratio: 1; flex: none; border-radius: 50%; }
+.xmp .stage button:hover { background: #0005; }
+.xmp .mini button { position: absolute; z-index: 1; top: 1px; font-size: clamp(13px, 2.13cqw, 18px); }
+.xmp .thumb { left: 1px; }
+.xmp .hide-mini { right: 1px; }
+.xmp .stage .corner { position: absolute; right: 2%; top: 2.5%; color: #072622; background: var(--mint); font-size: clamp(13px, 2.3cqw, 19px); }
+.xmp .stage .corner:hover { background: #a4ffe8; }
+.xmp .portrait .corner { right: 60%; }
+.xmp .stage .corner.avoid { transform: translateX(calc(-100% - 14px)); }
+.xmp .transport {
+  position: absolute; bottom: 24.6%; width: 100%; padding: 6% 25% 1% 1.5%;
+  display: flex; align-items: center; gap: 1.7%; color: white;
+  background: linear-gradient(transparent, #000b); border-radius: 0 0 2.65cqw 2.65cqw;
+}
+.xmp .single .transport { padding-right: 1.5%; }
+.xmp .portrait .transport { width: 42%; padding-right: 1%; bottom: 0; }
+.xmp .time { font: 500 clamp(11px, 1.95cqw, 16px)/1.2 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.xmp input[type=range] {
+  flex: 1; min-width: 0; height: 32px; margin-inline: 1%; appearance: none; cursor: pointer;
+  background: linear-gradient(to right, var(--mint) var(--progress,0%), #fff5 var(--progress,0%)) center / 100% 4px no-repeat;
+}
+.xmp input::-webkit-slider-thumb { appearance: none; background: white; width: 12px; height: 12px; border-radius: 50%; }
+.xmp input::-moz-range-thumb { background: white; width: 12px; height: 12px; border: 0; border-radius: 50%; }
+.xmp .switch { position: absolute; left: 0; top: 79%; width: 76%; gap: .8em; min-height: 40px; font-size: clamp(14px, 2.18cqw, 18px); color: #cecfce; }
+.xmp .switch svg { stroke-width: 1.6; }
+.xmp .portrait .switch { left: 42%; width: 58%; }
+body:has(.xmp .theater) { overflow: hidden; }
+.xmp .stage.theater { position: fixed; inset: 0; z-index: 100; }
+.xmp .stage:is(:fullscreen,.theater) { width: 100%; height: 100%; background: black; }
+.xmp .stage:is(:fullscreen,.theater) .clip { width: 100%; height: 100%; border-radius: 0; }
+.xmp .stage:is(:fullscreen,.theater) .transport { width: 100%; padding-right: 1.5%; bottom: 0; }
+.xmp .stage:is(:fullscreen,.theater) .corner { right: 2%; }
+.xmp .stage:is(:fullscreen,.theater) .mini, .xmp .single .mini, .xmp .clip:not(.mini) button, .xmp button[hidden],
+.xmp:not(.ready) :is(.stage button, .transport, .switch, .open-pip) { display: none; }
+@container (width < 620px) {
+  .xmp .portrait .time { display: none; }
+}
+@media (max-width: 900px) {
+  .xmp { grid-template-columns: 100%; max-width: 605px; gap: 34px; padding-block: 42px 56px; margin-inline: auto; min-height: auto; }
+  .xmp .details { padding: 0; }
+}
+@media (max-width: 520px) {
+  .xmp { gap: 26px; padding-top: 30px; }
+  .xmp h1 { font-size: 12.75cqw; }
+  .xmp .intro { line-height: 1.6; }
+  .xmp .stage button { width: 32px; }
+  .xmp .mini button { top: 0; }
+  .xmp .actions > * { gap: .45em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmp .actions > * { transition: none; }
+}

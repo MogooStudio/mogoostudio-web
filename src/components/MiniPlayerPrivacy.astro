@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
+import { playerPrivacy } from '../i18n/x-mini-privacy';
+
+const lang = getLangFromUrl(Astro.url);
+const policy = playerPrivacy[lang];
+const title = useTranslations(lang)('privacy.title');
+---
+<BaseLayout title={`X Mini Player · ${title}`} description={policy.data}>
+  <main id="main" class="studio-page">
+    <header class="inner-hero">
+      <a href={getLocalizedPath('/x-mini-player/', lang)}>← X Mini Player</a>
+      <h1>{title}</h1>
+      <p>MogooStudio · Microsoft Edge <time datetime="2026-12-23">{policy.date}</time></p>
+    </header>
+    <article>
+      <h2>{policy.usage}</h2>
+      <p>{policy.video}</p>
+      <p>{policy.displays}</p>
+      <h2>{policy.control}</h2>
+      <p>{policy.data}</p>
+      <p>{policy.stop}</p>
+      <h2>{policy.support}</h2>
+      <p>{policy.contact}</p>
+      <p><a href="mailto:support@mogoostudio.com">support@mogoostudio.com</a></p>
+      <p><a href="https://x.com/en/privacy">X · {title}</a></p>
+      <p><a href={getLocalizedPath('/privacy/', lang)}>MogooStudio · {title}</a></p>
+    </article>
+  </main>
+</BaseLayout>
+<style>
+  header { border-bottom: 1px solid var(--gallery-line); padding-bottom: 2rem; }
+  header p { color: var(--gallery-muted); display: flex; flex-wrap: wrap; gap: .4em 1em; }
+  h1 { margin-block: 1.25rem; }
+  article { max-width: 75ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.8; overflow-wrap: anywhere; }
+  h2 { font-size: 1.45em; line-height: 1.35; margin-top: 2em; }
+  p { margin-top: 1em; }
+  a { color: #58e2c4; text-underline-offset: 4px; }
+  a:hover { text-decoration: underline; }
+</style>
