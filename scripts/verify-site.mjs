@@ -125,7 +125,9 @@ for (const locale of locales) {
       assert.ok(html.includes('href="mailto:support@mogoostudio.com'), path);
     }
     if (page === '/x-mini-player/privacy') {
-      assert.ok(html.includes('datetime="2026-12-23"'), path);
+      assert.ok(html.includes('datetime="2026-12-24"'), path);
+      assert.ok(html.includes('Mogoo Mini Player for X'), path);
+      assert.doesNotMatch(html, /X Mini Player/, path);
       for (const text of Object.values(playerPrivacy[locale])) assert.ok(decodeHtml(html).includes(text), path);
     }
     if (page === '/x-mini-player') {

@@ -1,18 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
-import { playerPrivacy } from '../i18n/x-mini-privacy';
+import { extensionName, playerPrivacy } from '../i18n/x-mini-privacy';
 
 const lang = getLangFromUrl(Astro.url);
 const policy = playerPrivacy[lang];
 const title = useTranslations(lang)('privacy.title');
 ---
-<BaseLayout title={`X Mini Player · ${title}`} description={policy.data}>
+<BaseLayout title={`${extensionName} · ${title}`} description={policy.data}>
   <main id="main" class="studio-page">
     <header class="inner-hero">
-      <a href={getLocalizedPath('/x-mini-player/', lang)}>← X Mini Player</a>
+      <a href={getLocalizedPath('/x-mini-player/', lang)}>← {extensionName}</a>
       <h1>{title}</h1>
-      <p>MogooStudio · Microsoft Edge <time datetime="2026-12-23">{policy.date}</time></p>
+      <p>MogooStudio · Microsoft Edge <time datetime="2026-12-24">{policy.date}</time></p>
     </header>
     <article>
       <h2>{policy.usage}</h2>
