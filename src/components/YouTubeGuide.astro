@@ -1,0 +1,48 @@
+---
+import type { Locale } from '../i18n/locales';
+import { getLocalizedPath } from '../i18n/utils';
+import { guideCopy } from '../i18n/x-mini-guide';
+import { playerCopy } from '../i18n/x-mini-player';
+import { youtubeCopy, youtubeName } from '../i18n/youtube-mini-player';
+import '../styles/x-mini-guide.css';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = youtubeCopy[lang];
+const { help, issues, top } = guideCopy[lang];
+---
+<div class="player-guide">
+  <section class="install" id="how-to" aria-labelledby="how-to-title">
+    <div class="availability">
+      <h2 id="how-to-title">{copy.guide}</h2>
+      <p>{copy.note}</p>
+      <a href="#main">↑ {top}</a>
+    </div>
+    <ol>
+      {copy.steps.map(([heading, body]) => <li><h3>{heading}</h3><p>{body}</p></li>)}
+    </ol>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">{help}</h2>
+      <div class="support-links">
+        <a href={'mailto:support@mogoostudio.com?subject=' + encodeURIComponent(youtubeName)}>{issues}</a>
+        <a href={getLocalizedPath('/youtube-mini-player/privacy/', lang)}>{playerCopy[lang].privacy}</a>
+      </div>
+    </div>
+    <div>
+      {copy.questions.map(([question, answer]) => (
+        <details>
+          <summary>{question}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</div>
+<style>
+  .availability { background: #48221f; }
+  .availability::after { background-image: url('/youtube-mini-player/icon.svg'); }
+  .availability p { color: #ffe4dc; }
+  .availability a:hover { background: #ffb69f; }
+</style>

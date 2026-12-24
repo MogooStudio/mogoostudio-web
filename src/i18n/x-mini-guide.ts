@@ -10,7 +10,7 @@ const en = {
     ['Watch on a second screen', 'With an extended desktop, the extension tries to place the player in the lower right of another display. It reuses the window when possible.'],
   ],
   demoNote: 'The demo at the top uses your browser’s built-in Picture-in-Picture. Automatic screen placement requires the extension.',
-  stepNames: ['Get ready for Edge', 'Add the extension', 'Play a video on X'],
+  stepNames: ['Open Edge Add-ons', 'Add the extension', 'Play a video on X'],
   issues: 'Report a problem', top: 'Back to demo',
   questions: [
     ['Do I need an account or subscription?', `${extensionName} requires no separate account or subscription. X may ask you to sign in to see some posts.`],
@@ -32,7 +32,7 @@ export const guideCopy = {
       ['把视频留在另一块屏幕', '使用扩展桌面时，插件会尝试把小窗移到另一块显示器的右下角。切换视频时尽量复用同一个窗口。'],
     ],
     demoNote: '页面顶部的演示使用浏览器自带的画中画。自动移到副屏需要安装插件。',
-    stepNames: ['等候商店上架', '添加到 Edge', '回到 X 播放视频'],
+    stepNames: ['打开 Edge 加载项商店', '添加到 Edge', '回到 X 播放视频'],
     issues: '反馈问题', top: '回到演示',
     questions: [
       ['需要注册或订阅吗？', `使用 ${extensionName} 无需另行注册或订阅。部分帖子需要登录 X 才能观看。`],
@@ -51,7 +51,7 @@ export const guideCopy = {
       ['在另一個螢幕上播放', '使用延伸桌面時，擴充功能會嘗試將小視窗移到另一個螢幕的右下角。切換影片時會盡量沿用同一個視窗。'],
     ],
     demoNote: '頁面頂端的示範使用瀏覽器內建的子母畫面。自動移到另一個螢幕需要安裝擴充功能。',
-    stepNames: ['等候商店上架', '新增至 Edge', '回到 X 播放影片'],
+    stepNames: ['開啟 Edge 附加元件商店', '新增至 Edge', '回到 X 播放影片'],
     issues: '回報問題', top: '回到示範',
     questions: [
       ['需要註冊或訂閱嗎？', `使用 ${extensionName} 無須另設帳號或訂閱。部分貼文需要登入 X 才能觀看。`],
@@ -70,7 +70,7 @@ export const guideCopy = {
       ['もう一台のモニターで見る', '拡張デスクトップでは、別の画面の右下に小窓を移動します。動画の切り替え時は可能な限り同じウィンドウを使います。'],
     ],
     demoNote: 'ページ冒頭のデモはブラウザーの標準機能を使います。別の画面への自動移動には拡張機能が必要です。',
-    stepNames: ['ストアでの公開を待つ', 'Edge に追加する', 'X で動画を再生する'],
+    stepNames: ['Edge アドオンを開く', 'Edge に追加する', 'X で動画を再生する'],
     issues: '問題を報告', top: 'デモに戻る',
     questions: [
       ['登録や課金は必要ですか？', '専用アカウントの登録や定期購入は不要です。一部の投稿には X へのログインが必要です。'],
@@ -89,7 +89,7 @@ export const guideCopy = {
       ['다른 모니터에서 보기', '화면 확장 모드에서는 작은 창을 다른 모니터의 오른쪽 아래로 옮깁니다. 영상을 바꿀 때는 가능하면 같은 창을 사용합니다.'],
     ],
     demoNote: '페이지 상단의 데모는 브라우저의 기본 기능을 사용합니다. 다른 모니터로 자동 이동하려면 확장 프로그램이 필요합니다.',
-    stepNames: ['스토어 출시 대기', 'Edge에 추가', 'X에서 동영상 재생하기'],
+    stepNames: ['Edge 추가 기능 열기', 'Edge에 추가', 'X에서 동영상 재생하기'],
     issues: '문제 신고', top: '데모로 돌아가기',
     questions: [
       ['가입이나 구독이 필요한가요?', '별도 가입이나 구독이 필요 없습니다. 일부 게시물은 X 로그인이 필요합니다.'],
@@ -108,7 +108,7 @@ export const guideCopy = {
       ['Mira en otra pantalla', 'Con el escritorio extendido, la extensión intenta colocar el vídeo abajo a la derecha en otra pantalla. Reutiliza la ventana siempre que puede.'],
     ],
     demoNote: 'La demo al inicio de la página utiliza el reproductor del navegador. Instala la extensión para mover la ventana automáticamente a otra pantalla.',
-    stepNames: ['Espera a que se publique', 'Añade la extensión', 'Reproduce un vídeo en X'],
+    stepNames: ['Abre la tienda de Edge', 'Añade la extensión', 'Reproduce un vídeo en X'],
     issues: 'Informar de un problema', top: 'Volver a la demo',
     questions: [
       ['¿Necesito una cuenta o suscripción?', 'No necesitas otra cuenta ni una suscripción. X puede pedirte que inicies sesión para ver algunas publicaciones.'],

@@ -71,7 +71,7 @@ body.playground[data-gallery] {
 .catalog-row { padding-block: 38px; border-top: 1px solid var(--gallery-line); }
 .gallery-title { display: flex; align-items: center; gap: 14px; }
 .gallery-title img { width: 46px; height: 46px; border-radius: 10px; }
-#x-mini-player-title { text-wrap: balance; }
+#x-mini-player-title, #youtube-mini-player-title { text-wrap: balance; }
 .gallery-info h3 { font-size: clamp(26px,3vw,48px); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
 .catalog-art { position: relative; display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-width: 0; height: clamp(300px,30vw,470px); border: 1px solid var(--gallery-line); background: var(--gallery-surface); }
 .catalog-art-imprint {

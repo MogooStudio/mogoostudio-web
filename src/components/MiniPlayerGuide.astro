@@ -1,7 +1,7 @@
 ---
 import { getLocalizedPath } from '../i18n/utils';
 import type { Locale } from '../i18n/locales';
-import { playerCopy } from '../i18n/x-mini-player';
+import { edgeStoreUrl, extensionName, playerCopy } from '../i18n/x-mini-player';
 import { guideCopy } from '../i18n/x-mini-guide';
 import '../styles/x-mini-guide.css';
 
@@ -66,7 +66,7 @@ const sections = [['scenes', guide.scenes], ['install', guide.install], ['faq', 
     <div class="availability">
       <h2 id="install-title">{copy.guide}</h2>
       <p>Microsoft Edge <span>·</span> {copy.status}</p>
-      <a href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>{copy.back}</a>
+      <a href={edgeStoreUrl} target="_blank" rel="noopener noreferrer">{copy.get} ↗</a>
     </div>
     <ol>
       {copy.steps.map((step, index) => (
@@ -82,7 +82,7 @@ const sections = [['scenes', guide.scenes], ['install', guide.install], ['faq', 
     <div>
       <h2 id="faq-title">{guide.help}</h2>
       <div class="support-links">
-        <a href="mailto:support@mogoostudio.com?subject=X%20Mini%20Player">{guide.issues}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href={'mailto:support@mogoostudio.com?subject=' + encodeURIComponent(extensionName)}>{guide.issues}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a href={getLocalizedPath('/x-mini-player/privacy/', lang)}>{copy.privacy}</a>
       </div>
     </div>

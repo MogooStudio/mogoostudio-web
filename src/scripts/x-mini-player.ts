@@ -7,7 +7,7 @@ const position = demo.querySelector<HTMLInputElement>('input')!;
 const time = demo.querySelector<HTMLElement>('.time')!;
 const full = demo.querySelector<HTMLButtonElement>('.fullscreen')!;
 const primary = page.querySelector<HTMLButtonElement>('.primary')!;
-const corner = demo.querySelector<HTMLButtonElement>('.corner')!;
+const pipButton = demo.querySelector<HTMLButtonElement>('.open-pip')!;
 const message = page.querySelector<HTMLElement>('.message')!;
 let active = videos[0];
 
@@ -34,7 +34,7 @@ function syncControls() {
   else buttonState(toggle, 'pause', toggle.dataset.pause!);
   const open = document.pictureInPictureElement === active;
   const label = open ? primary.dataset.leave! : primary.dataset.enter!;
-  buttonState(corner, open ? 'cross' : 'pip', label);
+  buttonState(pipButton, open ? 'cross' : 'pip', label);
   buttonState(primary, open ? 'cross' : 'pip', label);
   primary.querySelector('span')!.textContent = label;
   syncPosition();
@@ -82,7 +82,7 @@ function swap() {
   }
   demo.classList.toggle('portrait', active === videos[1]);
   demo.classList.remove('single');
-  corner.classList.remove('avoid');
+  pipButton.classList.remove('avoid');
   message.textContent = '';
   if (wasOpen) void pictureInPicture();
   else if (!paused) play(active);
@@ -92,16 +92,16 @@ function swap() {
 // Some video helpers place their own control above the top right of a video on hover.
 // Keep our button stationary once the pointer reaches it.
 function avoidOverlay() {
-  if (corner.matches(':hover, :focus-visible') || corner.classList.contains('avoid')) return;
-  const box = corner.getBoundingClientRect();
+  if (pipButton.matches(':hover, :focus-visible') || pipButton.classList.contains('avoid')) return;
+  const box = pipButton.getBoundingClientRect();
   const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-  if (hit && !stage.contains(hit)) corner.classList.add('avoid');
+  if (hit && !stage.contains(hit)) pipButton.classList.add('avoid');
 }
 
 for (const video of videos) {
   video.controls = false;
   video.addEventListener('pointerenter', () => {
-    if (video !== active) return;
+    if (video !== active || !pipButton.classList.contains('corner')) return;
     requestAnimationFrame(avoidOverlay);
     setTimeout(avoidOverlay, 350);
   });
@@ -129,7 +129,7 @@ position.addEventListener('input', () => {
 });
 toggle.addEventListener('click', togglePlay);
 function syncFullscreen() {
-  corner.classList.remove('avoid');
+  pipButton.classList.remove('avoid');
   const expanded = document.fullscreenElement === stage || stage.classList.contains('theater');
   buttonState(full, expanded ? 'shrink' : 'expand', expanded ? full.dataset.leave! : full.dataset.enter!);
 }

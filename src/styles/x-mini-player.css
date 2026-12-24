@@ -42,7 +42,7 @@
 .xmp .primary { flex: 1; background: var(--mint); color: #072622; font-weight: 700; }
 .xmp .primary:hover { background: #85f6db; }
 .xmp .actions a:hover { background: #232825; border-color: #dadfda; }
-.xmp .links { display: flex; gap: 2em; margin-top: 4.4cqw; }
+.xmp .links { display: flex; flex-wrap: wrap; gap: .25em 1.5em; margin-top: 4.4cqw; }
 .xmp .links a { display: flex; align-items: center; gap: .27em; font-size: clamp(14px, 3.48cqw, 19px); text-decoration: underline; text-underline-offset: .22em; padding-block: 6px; }
 .xmp .links svg { font-size: .75em; }
 .xmp .links a:hover, .xmp .switch:hover { color: var(--mint); }
@@ -120,3 +120,14 @@ body:has(.xmp .theater) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .xmp .actions > * { transition: none; }
 }
+
+/* The desktop YouTube button sits immediately before fullscreen. */
+.youtube { --mint: #ff9079; }
+.youtube .xmp h1 { font-size: 9.8cqw; }
+.youtube .xmp .details { padding-bottom: 0; }
+.youtube .xmp .stage:not(:fullscreen, .theater) { aspect-ratio: 16 / 9; }
+.youtube .xmp .transport { bottom: 0; padding-right: 1.5%; }
+.youtube .xmp .primary { color: #321713; }
+.youtube .xmp .primary:hover { background: #ffaf99; }
+.youtube .xmp .docked { background: #10101a80; }
+.youtube .xmp .docked:is(:hover, :focus-visible) { outline: 2px solid var(--mint); }

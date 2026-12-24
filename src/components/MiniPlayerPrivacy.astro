@@ -1,31 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
-import { extensionName } from '../i18n/x-mini-player';
+import { youtubeName, youtubePlatform } from '../i18n/youtube-mini-player';
+import { youtubePrivacy } from '../i18n/youtube-privacy';
+import { extensionName as xName } from '../i18n/x-mini-player';
 import { playerPrivacy } from '../i18n/x-mini-privacy';
 
 const lang = getLangFromUrl(Astro.url);
-const policy = playerPrivacy[lang];
+interface Props { youtube?: boolean }
+const { youtube = false } = Astro.props;
+const extensionName = youtube ? youtubeName : xName;
+const productPath = youtube ? '/youtube-mini-player/' : '/x-mini-player/';
+const { usage, control, support } = playerPrivacy[lang];
+const policy = youtube ? youtubePrivacy[lang] : playerPrivacy[lang];
 const title = useTranslations(lang)('privacy.title');
 ---
 <BaseLayout title={`${extensionName} · ${title}`} description={policy.data}>
   <main id="main" class="studio-page">
     <header class="inner-hero">
-      <a href={getLocalizedPath('/x-mini-player/', lang)}>← {extensionName}</a>
+      <a href={getLocalizedPath(productPath, lang)}>← {extensionName}</a>
       <h1>{title}</h1>
-      <p>MogooStudio · Microsoft Edge <time datetime="2026-12-24">{policy.date}</time></p>
+      <p>MogooStudio · {youtube ? youtubePlatform : 'Microsoft Edge'} <time datetime="2026-12-24">{policy.date}</time></p>
     </header>
     <article>
-      <h2>{policy.usage}</h2>
+      <h2>{usage}</h2>
       <p>{policy.video}</p>
       <p>{policy.displays}</p>
-      <h2>{policy.control}</h2>
+      <h2>{control}</h2>
       <p>{policy.data}</p>
       <p>{policy.stop}</p>
-      <h2>{policy.support}</h2>
+      <h2>{support}</h2>
       <p>{policy.contact}</p>
       <p><a href="mailto:support@mogoostudio.com">support@mogoostudio.com</a></p>
-      <p><a href="https://x.com/en/privacy">X · {title}</a></p>
+      <p><a href={youtube ? 'https://policies.google.com/privacy' : 'https://x.com/en/privacy'}>{youtube ? 'Google' : 'X'} · {title}</a></p>
       <p><a href={getLocalizedPath('/privacy/', lang)}>MogooStudio · {title}</a></p>
     </article>
   </main>
