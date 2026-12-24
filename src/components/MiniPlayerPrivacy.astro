@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/utils';
-import { extensionName, playerPrivacy } from '../i18n/x-mini-privacy';
+import { extensionName } from '../i18n/x-mini-player';
+import { playerPrivacy } from '../i18n/x-mini-privacy';
 
 const lang = getLangFromUrl(Astro.url);
 const policy = playerPrivacy[lang];

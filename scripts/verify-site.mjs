@@ -117,6 +117,10 @@ for (const locale of locales) {
       assert.ok(html.includes(ui[locale]['privacy.website.p2']), `${path}: rendered Google analytics disclosure`);
       assert.ok(html.includes(ui[locale]['privacy.website.google']), `${path}: Google privacy policy link`);
     }
+    if (page === '' || page.startsWith('/x-mini-player')) {
+      assert.ok(html.includes('Mogoo Mini Player for X'), path);
+      assert.doesNotMatch(html, /X Mini Player/, path);
+    }
     if (page === '') {
       assert.ok(html.includes(`href="${prefix(locale)}/x-mini-player/"`), `${path}: player link`);
     }
@@ -126,8 +130,6 @@ for (const locale of locales) {
     }
     if (page === '/x-mini-player/privacy') {
       assert.ok(html.includes('datetime="2026-12-24"'), path);
-      assert.ok(html.includes('Mogoo Mini Player for X'), path);
-      assert.doesNotMatch(html, /X Mini Player/, path);
       for (const text of Object.values(playerPrivacy[locale])) assert.ok(decodeHtml(html).includes(text), path);
     }
     if (page === '/x-mini-player') {

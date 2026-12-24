@@ -1,4 +1,5 @@
 import type { Locale, Translation } from './locales';
+import { extensionName } from './x-mini-player';
 
 const en = {
   contents: 'On this page', scenes: 'How it works', install: 'Install', help: 'FAQ',
@@ -12,7 +13,7 @@ const en = {
   stepNames: ['Get ready for Edge', 'Add the extension', 'Play a video on X'],
   issues: 'Report a problem', top: 'Back to demo',
   questions: [
-    ['Do I need an account or subscription?', 'X Mini Player requires no separate account or subscription. X may ask you to sign in to see some posts.'],
+    ['Do I need an account or subscription?', `${extensionName} requires no separate account or subscription. X may ask you to sign in to see some posts.`],
     ['Why can’t I see the window icon?', 'Reload the X tab after installation and start playback. The icon moves left or down to avoid other controls. Dismiss any overlay and scroll the video fully into view.'],
     ['Why did the player close while I was scrolling?', 'X sometimes removes older posts from the feed. The player uses the original video, so removing the post can stop playback. Open the post in its own tab for longer videos.'],
     ['What does the display permission allow?', 'The extension uses display work areas and window dimensions to place the player. It does not capture your screen. Page interactions and video state stay in memory on your device.'],
@@ -34,7 +35,7 @@ export const guideCopy = {
     stepNames: ['等候商店上架', '添加到 Edge', '回到 X 播放视频'],
     issues: '反馈问题', top: '回到演示',
     questions: [
-      ['需要注册或订阅吗？', '使用 X Mini Player 无需另行注册或订阅。部分帖子需要登录 X 才能观看。'],
+      ['需要注册或订阅吗？', `使用 ${extensionName} 无需另行注册或订阅。部分帖子需要登录 X 才能观看。`],
       ['为什么看不到小窗按钮？', '安装后先刷新 X 页面并播放视频。右上角有其他控件时，按钮会往左或往下避让。试试关闭遮挡视频的弹窗，再把视频完整滚进视野。'],
       ['为什么往下滚动后小窗关了？', '小窗播放的是原帖里的视频。滚动较远时，X 可能把旧帖子从页面移除，播放也会随之结束。看长视频时，可以把原帖单独开在一个标签页里。'],
       ['插件读取显示器信息做什么？', '插件根据显示器可用区域、窗口尺寸和位置放置小窗，不会截取屏幕。视频状态和页面操作只在本机内存中处理。'],
@@ -53,7 +54,7 @@ export const guideCopy = {
     stepNames: ['等候商店上架', '新增至 Edge', '回到 X 播放影片'],
     issues: '回報問題', top: '回到示範',
     questions: [
-      ['需要註冊或訂閱嗎？', '使用 X Mini Player 無須另設帳號或訂閱。部分貼文需要登入 X 才能觀看。'],
+      ['需要註冊或訂閱嗎？', `使用 ${extensionName} 無須另設帳號或訂閱。部分貼文需要登入 X 才能觀看。`],
       ['為什麼看不到小視窗按鈕？', '安裝後請重新整理 X 頁面並播放影片。右上角有其他控制項時，按鈕會向左或向下移。請關閉遮住影片的對話框，再捲動至可看見完整影片的位置。'],
       ['為什麼捲動後小視窗關閉了？', '小視窗播放的是原貼文中的影片。往下捲動一段距離後，X 可能會移除舊貼文，播放也會結束。觀看長影片時，可以在新分頁開啟原貼文。'],
       ['為什麼要讀取顯示器資訊？', '擴充功能會依照螢幕可用區域、視窗尺寸和位置放置小視窗，不會擷取螢幕畫面。影片狀態和頁面操作只在本機記憶體中處理。'],

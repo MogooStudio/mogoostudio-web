@@ -7,19 +7,19 @@
 - 展示《你行你上啊 · YouCanUp》和《Minimalist Breakout》的介绍与游戏截图
 - 首页展示《你行你上啊》（YouCanUp）的图标、实机截图与简洁玩法介绍；iOS 版已上线，可从 [App Store 下载](https://apps.apple.com/us/app/youcanup/id6824439324)，产品介绍格式见 `AGENTS.md`
 - YouCanUp 与 Minimalist Breakout 的首页展示图及截图轮播已同步项目现有的新素材，来源与更新日期见下方“内容维护”
-- 首页以「薪动 · Golden Hour」开场。「更多作品」可按「全部」「游戏」「应用」「插件」筛选。在「全部」中，YouCanUp、Minimalist Breakout 和拼一页之后依次展示 X Mini Player、Mogoo 常用提示词、Mogoo Codex Next 和 Mogoo Codex Git。点击作品截图可在本页预览。滚动鼠标滚轮可缩放截图，放大后可拖动查看细节。按 Esc、点击遮罩或关闭按钮即可返回作品列表。
-- [X Mini Player](/src/components/MiniPlayerLanding.astro) 提供六语产品页 `/x-mini-player/`，支持横竖屏切换、浏览器原生画中画、全屏和商店安装说明。审核期间仅提供网页体验。
+- 首页以「薪动 · Golden Hour」开场。「更多作品」可按「全部」「游戏」「应用」「插件」筛选。在「全部」中，YouCanUp、Minimalist Breakout 和拼一页之后依次展示 Mogoo Mini Player for X、Mogoo 常用提示词、Mogoo Codex Next 和 Mogoo Codex Git。点击作品截图可在本页预览。滚动鼠标滚轮可缩放截图，放大后可拖动查看细节。按 Esc、点击遮罩或关闭按钮即可返回作品列表。
+- [Mogoo Mini Player for X](/src/components/MiniPlayerLanding.astro) 提供六语产品页 `/x-mini-player/`，支持横竖屏切换、浏览器原生画中画、全屏和商店安装说明。审核期间仅提供网页体验。
 - 「薪动 · Golden Hour」保留六语独立落地页，分区介绍日常计薪、收入记录与分享、浏览器与安装、数据与隐私。桌面与手机采用对应的真实截图，按原比例显示。
 - 提供英语、简体中文、繁体中文、日语、韩语和西班牙语页面；英语为默认语言
 - 包含关于我们、技术支持、隐私政策和服务条款页面
 - 内置响应式布局、语言切换、SEO 元信息、Canonical、`hreflang`、站点地图与爬虫规则
-- 全站六种语言统一采用 C 方案「夜光展厅」。首页作品采用桌面左图右文、窄屏图上文下。关于、支持、薪动、X Mini Player、隐私政策和服务条款共用首页的导航与页尾；在页尾切换语言会保留当前页面。视觉规范见 [DESIGN.md](DESIGN.md)。
+- 全站六种语言统一采用 C 方案「夜光展厅」。首页作品采用桌面左图右文、窄屏图上文下。关于、支持、薪动、Mogoo Mini Player for X、隐私政策和服务条款共用首页的导航与页尾；在页尾切换语言会保留当前页面。视觉规范见 [DESIGN.md](DESIGN.md)。
 - 提供 `ads.txt` 和 `app-ads.txt` 应用广告验证文件
 - 浏览器标签页、页头和关于页共用 [MG 网站图标](public/favicon.svg)。[工作室标志精修原图](docs/design/brand/mogoostudio-mg-approved.png) 保留了浅底和深底两种版本。
 
-## X Mini Player
+## Mogoo Mini Player for X
 
-文案和上架状态在 `src/i18n/x-mini-player.ts`，商店截图在 `src/assets/x-mini-player/`。图标、短片和封面位于 `public/x-mini-player/`。两段 12 秒无声循环视频使用 X Mini Player 的灯塔与雪山插画，配合飞鸟、海面反光和飘雪演示。演示无需登录 X，不请求显示器信息，实际窗口位置由浏览器决定。
+文案和上架状态在 `src/i18n/x-mini-player.ts`，商店截图在 `src/assets/x-mini-player/`。图标、短片和封面位于 `public/x-mini-player/`。两段 12 秒无声循环视频使用 Mogoo Mini Player for X 的灯塔与雪山插画，配合飞鸟、海面反光和飘雪演示。演示无需登录 X，不请求显示器信息，实际窗口位置由浏览器决定。
 
 首屏下方的 [使用指南](src/components/MiniPlayerGuide.astro) 可通过 `#scenes`、`#install` 和 `#faq` 直接访问。场景示意和常见问题在 `src/i18n/x-mini-guide.ts`。双屏图只演示插件的窗口位置。启用系统的减少动态效果选项后，场景直接切换。
 
@@ -31,7 +31,7 @@
 - TypeScript
 - Astro Assets 图片优化
 - 原生 CSS、Intersection Observer 与 Web Animations API（产品入场和交互反馈）
-- GSAP ScrollTrigger（仅在 X Mini Player 产品页用于小窗示意与章节定位）
+- GSAP ScrollTrigger（仅在 Mogoo Mini Player for X 产品页用于小窗示意与章节定位）
 - 纯静态输出，无服务端运行时
 
 ## 本地开发

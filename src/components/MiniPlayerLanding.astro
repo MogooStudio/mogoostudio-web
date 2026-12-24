@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MiniPlayerGuide from './MiniPlayerGuide.astro';
 import { guideCopy } from '../i18n/x-mini-guide';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
-import { playerCopy } from '../i18n/x-mini-player';
+import { extensionName, playerCopy } from '../i18n/x-mini-player';
 import { galleryCopy } from '../i18n/home';
 import '../styles/x-mini-player.css';
 
@@ -13,7 +13,7 @@ const close = galleryCopy[lang].close;
 const guide = guideCopy[lang];
 const clips = ['coast', 'alps'] as const;
 ---
-<BaseLayout title="X Mini Player" description={copy.intro}>
+<BaseLayout title={extensionName} description={copy.intro}>
   <main id="main" class="gallery-shell player-page">
     <div class="xmp">
       <svg class="symbols" aria-hidden="true" width="0" height="0">
@@ -54,7 +54,7 @@ const clips = ['coast', 'alps'] as const;
       </div>
 
       <section class="details" aria-labelledby="player-title">
-        <h1 id="player-title"><img src="/x-mini-player/icon.svg" alt="" width="90" height="90" />X Mini Player</h1>
+        <h1 id="player-title"><img src="/x-mini-player/icon.svg" alt="" width="90" height="90" /><span>{extensionName}</span></h1>
         <p class="intro">{copy.intro}</p>
         <div class="gallery-meta"><span>{copy.type} · Microsoft Edge</span><span class="gallery-status pending">{copy.status}</span></div>
         <div class="actions">

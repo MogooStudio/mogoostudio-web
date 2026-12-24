@@ -10,7 +10,7 @@ import ScreenshotDialog from './ScreenshotDialog.astro';
 import PhoneScreenshot from './PhoneScreenshot.astro';
 import WorkTabs from './WorkTabs.astro';
 import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
-import { playerCopy } from '../i18n/x-mini-player';
+import { extensionName, playerCopy } from '../i18n/x-mini-player';
 import playerEnglish from '../assets/x-mini-player/en.png';
 import playerChinese from '../assets/x-mini-player/zh.png';
 import { galleryCopy, homeCopy } from '../i18n/home';
@@ -40,7 +40,7 @@ const copy = homeCopy[lang];
 const player = playerCopy[lang];
 const plugins = [
   {
-    id: 'x-mini-player', name: 'X Mini Player', description: player.intro, alt: player.alt,
+    id: 'x-mini-player', name: extensionName, description: player.intro, alt: player.alt,
     image: lang.startsWith('zh') ? playerChinese : playerEnglish, icon: '/x-mini-player/icon.svg',
     href: getLocalizedPath('/x-mini-player/', lang), platform: 'Microsoft Edge', status: player.status,
   },

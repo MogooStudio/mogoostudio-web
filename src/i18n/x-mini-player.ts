@@ -1,12 +1,14 @@
 import type { Locale, Translation } from './locales';
 
+export const extensionName = 'Mogoo Mini Player for X';
+
 const en = {
   intro: 'Watch videos from X in a floating window while you browse. Switch clips in a click or move playback to a second screen.',
   alt: 'Picture-in-picture button in the top right of a video on X',
   type: 'Extension', status: 'In review', demo: 'Try picture-in-picture', exit: 'Exit picture-in-picture',
   swap: 'Switch videos', guide: 'Installation guide', privacy: 'Privacy', back: 'Try the demo',
   steps: [
-    'X Mini Player is under review. This page will link to Microsoft Edge Add-ons once the listing is live.',
+    `${extensionName} is under review. This page will link to Microsoft Edge Add-ons once the listing is live.`,
     'Open the listing in desktop Edge, choose Get and confirm that you want to add the extension.',
     'Reload X, start a video and click the window icon near its top right. Keep the original tab open.',
   ],

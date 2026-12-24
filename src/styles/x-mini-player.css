@@ -21,7 +21,8 @@
 .xmp :focus-visible { outline-color: var(--mint); }
 .xmp .details { container-type: inline-size; min-width: 0; padding-bottom: 13%; }
 .xmp h1 { display: flex; align-items: center; gap: .33em; font: 700 13cqw/1.1 var(--display); letter-spacing: -.033em; }
-.xmp h1 img { width: 1.39em; height: 1.39em; }
+.xmp h1 span { text-wrap: balance; }
+.xmp h1 img { flex: none; width: 1.39em; height: 1.39em; }
 .xmp .intro {
   margin-block: 1.05em 1.22em; font-size: clamp(17px, 4.64cqw, 26px);
   line-height: 1.51; color: #c9caca; text-wrap: balance;

@@ -1,8 +1,7 @@
 import type { Locale } from './locales';
+import { extensionName } from './x-mini-player';
 
 type Policy = { date: string; usage: string; video: string; displays: string; control: string; data: string; stop: string; support: string; contact: string };
-
-export const extensionName = 'Mogoo Mini Player for X';
 
 export const playerPrivacy = {
   'en': {
