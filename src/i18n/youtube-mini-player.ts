@@ -4,9 +4,9 @@ export const youtubeName = 'Mogoo Mini Player for YouTube';
 export const youtubePlatform = 'Chrome / Edge';
 
 const en = {
-  status: 'Not yet listed', guide: 'How to use', alt: 'Blue picture-in-picture button beside the full-screen control',
+  status: 'In review', guide: 'How to use', alt: 'Blue picture-in-picture button beside the full-screen control',
   intro: 'Keep a YouTube video in view while you take notes or switch tabs. Click the blue window next to full screen to float the video above other apps.',
-  note: 'Try the built-in browser player above. The extension is not yet available in stores.',
+  note: 'Try the built-in browser player above. The extension is under review.',
   fallback: 'Try the demo in desktop Chrome or Edge with Picture-in-Picture enabled.',
   steps: [
     ['Find the button', 'With the extension enabled, play a video on desktop YouTube. Move the pointer over the player and look just left of full screen.'],
@@ -23,9 +23,9 @@ const en = {
 export const youtubeCopy = {
   en,
   'zh-cn': {
-    status: '未上架', guide: '使用指南', alt: '全屏键左侧的蓝色画中画按钮',
+    status: '审核中', guide: '使用指南', alt: '全屏键左侧的蓝色画中画按钮',
     intro: '在 YouTube 全屏键左侧点一下蓝色小窗按钮，让视频悬浮在其他应用上方。切换标签页、查资料或记笔记时也能继续看。',
-    note: '上方演示使用浏览器自带的画中画功能。插件尚未在商店上架。',
+    note: '上方演示使用浏览器自带的画中画功能。插件正在接受商店审核。',
     fallback: '请在桌面版 Chrome 或 Edge 中启用画中画后重试。',
     steps: [
       ['找到小窗按钮', '启用插件后，在桌面版 YouTube 播放视频。将鼠标移入播放器，在底部控制栏找到全屏键。'],
@@ -39,9 +39,9 @@ export const youtubeCopy = {
     ],
   },
   'zh-tw': {
-    status: '尚未上架', guide: '使用指南', alt: '全螢幕按鈕左側的藍色子母畫面按鈕',
+    status: '審核中', guide: '使用指南', alt: '全螢幕按鈕左側的藍色子母畫面按鈕',
     intro: '點一下 YouTube 全螢幕按鈕左側的藍色小視窗，讓影片浮在其他應用程式上方。切換分頁、查資料或記筆記時也能繼續看。',
-    note: '上方示範使用瀏覽器內建的子母畫面功能。擴充功能尚未在商店上架。',
+    note: '上方示範使用瀏覽器內建的子母畫面功能。擴充功能正在接受商店審核。',
     fallback: '請在電腦版 Chrome 或 Edge 啟用子母畫面後再試一次。',
     steps: [
       ['找到小視窗按鈕', '啟用擴充功能後，在電腦版 YouTube 播放影片。將滑鼠移到播放器上，在底部控制列找到全螢幕按鈕。'],
@@ -55,9 +55,9 @@ export const youtubeCopy = {
     ],
   },
   ja: {
-    status: 'ストア未公開', guide: '使い方', alt: '全画面ボタンの左にある青い小窓ボタン',
+    status: '審査中', guide: '使い方', alt: '全画面ボタンの左にある青い小窓ボタン',
     intro: 'YouTube の全画面ボタンの左にある青い小窓をクリック。タブを切り替えたり、メモを取ったりしながら、ほかのアプリの手前で動画を再生できます。',
-    note: '上のデモではブラウザー標準の小窓再生を使います。拡張機能はまだストアで公開されていません。',
+    note: '上のデモではブラウザー標準の小窓再生を使います。拡張機能は現在ストアで審査中です。',
     fallback: 'パソコン版 Chrome または Edge でピクチャーインピクチャーを有効にしてください。',
     steps: [
       ['ボタンを探す', '拡張機能を有効にしてパソコン版 YouTube で動画を再生し、ポインターを合わせて下部の操作バーを表示します。'],
@@ -71,9 +71,9 @@ export const youtubeCopy = {
     ],
   },
   ko: {
-    status: '스토어 미등록', guide: '사용 방법', alt: '전체 화면 버튼 왼쪽의 파란 화면 속 화면 버튼',
+    status: '심사 중', guide: '사용 방법', alt: '전체 화면 버튼 왼쪽의 파란 화면 속 화면 버튼',
     intro: 'YouTube 전체 화면 버튼 왼쪽의 파란 창을 누르세요. 탭을 전환하거나 메모를 할 때도 다른 앱 위에 영상을 띄워 계속 볼 수 있습니다.',
-    note: '위 데모는 브라우저의 기본 화면 속 화면 기능을 사용합니다. 확장 프로그램은 아직 스토어에 등록되지 않았습니다.',
+    note: '위 데모는 브라우저의 기본 화면 속 화면 기능을 사용합니다. 확장 프로그램은 현재 스토어에서 심사 중입니다.',
     fallback: '데스크톱 Chrome 또는 Edge에서 화면 속 화면을 켜고 다시 시도하세요.',
     steps: [
       ['버튼 찾기', '확장 프로그램을 켜고 데스크톱 YouTube에서 영상을 재생하세요. 플레이어에 마우스를 올리면 하단에 제어 막대가 나타납니다.'],
@@ -87,9 +87,9 @@ export const youtubeCopy = {
     ],
   },
   es: {
-    status: 'Aún sin publicar', guide: 'Cómo se usa', alt: 'Botón azul de miniventana a la izquierda de la pantalla completa',
+    status: 'En revisión', guide: 'Cómo se usa', alt: 'Botón azul de miniventana a la izquierda de la pantalla completa',
     intro: 'Pulsa el icono azul junto al botón de pantalla completa de YouTube. El vídeo queda sobre las demás aplicaciones mientras tomas notas o cambias de pestaña.',
-    note: 'La demo usa la función de imagen en imagen del navegador. La extensión aún no está en las tiendas.',
+    note: 'La demo usa la función de imagen en imagen del navegador. La extensión está en proceso de revisión.',
     fallback: 'Activa la función de imagen en imagen en Chrome o Edge para ordenador.',
     steps: [
       ['Localiza el botón', 'Con la extensión activa, reproduce un vídeo de YouTube en el ordenador. Pasa el puntero por el vídeo para ver la barra inferior.'],

@@ -122,11 +122,13 @@ for (const locale of locales) {
       assert.ok(html.includes(ui[locale]['privacy.website.google']), `${path}: Google privacy policy link`);
     }
     if (page === '' || page === '/x-mini-player') {
-      assert.ok(html.includes(playerCopy[locale].status), path);
-      assert.doesNotMatch(html, /in review|审核中|審核中|審査中|심사 중|en revisión/i, path);
+      const xPlayer = page ? html : html.match(/<article id="x-mini-player"[^>]*>[\s\S]*?<\/article>/)?.[0];
+      assert.ok(xPlayer?.includes(playerCopy[locale].status), path);
+      assert.doesNotMatch(xPlayer, /in review|审核中|審核中|審査中|심사 중|en revisión/i, path);
     }
     if (page === '' || page === '/youtube-mini-player') {
-      assert.ok(html.includes(youtubeName) && html.includes(youtubeCopy[locale].status), path);
+      const youtube = page ? html : html.match(/<article id="youtube-mini-player"[^>]*>[\s\S]*?<\/article>/)?.[0];
+      assert.ok(youtube?.includes(youtubeName) && youtube.includes(youtubeCopy[locale].status), path);
       assert.ok(decodeHtml(html).includes(youtubeCopy[locale].intro), path);
       assert.ok(html.includes('/youtube-mini-player/icon.svg'), path);
     }
